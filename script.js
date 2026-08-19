@@ -134,8 +134,13 @@ async function handleSend() {
         console.error("API Error:", error);
         typingIndicator.classList.add('hidden');
 
-        // Tampilkan pesan error ramah
-        appendMessage('bot', "Ups, aku sedang mengalami sedikit kendala jaringan dan tidak bisa menjawab sekarang. Coba ketik pertanyaanmu lagi ya! 😔", true);
+        // Tampilkan pesan error spesifik jika ada
+        const errorMessage = error.message.includes('API key belum dikonfigurasi') 
+            ? "⚠️ Sepertinya API Key belum diatur di Vercel. Pastikan kamu sudah menambahkan GEMINI_API_KEY di Vercel Environment Variables dan melakukan REDEPLOY." 
+            : `Ups, terjadi kesalahan: ${error.message}. Coba ketik pertanyaanmu lagi ya! 😔`;
+
+        // Tampilkan pesan error
+        appendMessage('bot', errorMessage, true);
 
         // Hapus pesan user terakhir dari riwayat agar tidak merusak konteks selanjutnya
         chatHistory.pop();
@@ -165,7 +170,12 @@ async function callGeminiAPI() {
     });
 
     if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`);
+        let errorMsg = `HTTP error! status: ${response.status}`;
+        try {
+            const errorData = await response.json();
+            errorMsg = errorData.error || errorMsg;
+        } catch(e) {}
+        throw new Error(errorMsg);
     }
 
     return await response.json();

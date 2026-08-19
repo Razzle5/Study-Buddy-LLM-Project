@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Buddy - Teman Belajarmu!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <div class="header-content">
+                <div class="avatar">🤓</div>
+                <div>
+                    <h1>Study Buddy</h1>
+                    <p class="subtitle">Teman belajar pintarmu</p>
+                </div>
+            </div>
+            <button id="new-chat-btn" title="Mulai Percakapan Baru">
+                <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+                Baru
+            </button>
+        </header>
+        
+        <main id="chat-container">
+            <!-- Pesan akan dirender di sini -->
+            <div id="welcome-screen" class="welcome-screen">
+                <div class="welcome-icon">👋</div>
+                <h2>Halo! Aku Study Buddy</h2>
+                <p>Ada pelajaran yang ingin kamu tanyakan hari ini?</p>
+                <div class="shortcut-container">
+                    <button class="shortcut-btn">🌿 Apa itu fotosintesis?</button>
+                    <button class="shortcut-btn">📐 Jelaskan rumus luas lingkaran</button>
+                    <button class="shortcut-btn">🌍 Apa penyebab Perang Dunia II?</button>
+                </div>
+            </div>
+        </main>
+        
+        <footer>
+            <div id="typing-indicator" class="typing-indicator hidden">
+                Study Buddy sedang mengetik<span>.</span><span>.</span><span>.</span>
+            </div>
+            <div id="api-key-warning" class="api-warning hidden">
+                ⚠️ API Key belum diatur. Buka file <code>script.js</code> dan isi <code>GEMINI_API_KEY</code>.
+            </div>
+            <div class="input-area">
+                <textarea id="message-input" placeholder="Ketik pertanyaanmu di sini... (Tekan Enter untuk kirim)" rows="1"></textarea>
+                <button id="send-btn" aria-label="Kirim Pesan">
+                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                </button>
+            </div>
+        </footer>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

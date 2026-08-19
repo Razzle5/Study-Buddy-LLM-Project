@@ -5,8 +5,8 @@
  * 3. Simpan file ini, lalu buka file index.html di browser.
  */
 
-const GEMINI_API_KEY = "MASUKKAN_API_KEY_KAMU_DI_SINI";
-const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${GEMINI_API_KEY}`;
+// Vercel Serverless Function Endpoint
+const API_URL = '/api/chat';
 
 const SYSTEM_PROMPT = `Kamu adalah Study Buddy, asisten belajar yang ramah, sabar, lucu, dan menyenangkan untuk siswa sekolah (SD hingga SMA). 
 Jawab semua pertanyaan dalam Bahasa Indonesia yang jelas, terstruktur, dan mudah dipahami oleh siswa. 
@@ -29,10 +29,7 @@ let chatHistory = [];
 
 // Inisialisasi Aplikasi
 function init() {
-    // Peringatan jika API Key belum diisi
-    if (GEMINI_API_KEY === "MASUKKAN_API_KEY_KAMU_DI_SINI" || !GEMINI_API_KEY) {
-        apiKeyWarning.classList.remove('hidden');
-    }
+    // Peringatan API Key dihapus karena sekarang ditangani di backend (Serverless Function)
 
     // Memuat riwayat chat dari sessionStorage jika ada
     const savedHistory = sessionStorage.getItem('studyBuddyHistory');
@@ -98,11 +95,7 @@ async function handleSend() {
     const text = messageInput.value.trim();
     if (!text) return;
 
-    if (GEMINI_API_KEY === "MASUKKAN_API_KEY_KAMU_DI_SINI" || !GEMINI_API_KEY) {
-        appendMessage('bot', "⚠️ Ups! Sepertinya API Key belum diatur. Silakan masukkan API Key Gemini di file `script.js` terlebih dahulu ya!", true);
-        messageInput.value = '';
-        return;
-    }
+    // Pengecekan API Key dihapus karena sudah dipindahkan ke sisi server (Vercel)
 
     // Bersihkan input area
     messageInput.value = '';
